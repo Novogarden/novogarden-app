@@ -375,6 +375,9 @@ html, body {
   <div class="topbar">
     <div class="logo-row"><img class="logo-officiel" src="https://static.wixstatic.com/media/8950bf_e56fc3d2946242d296a61410f542e343~mv2.png/v1/crop/x_27,y_535,w_722,h_139/fill/w_831,h_160,al_c,lg_1,q_85,enc_avif,quality_auto/ChatGPT%20Image%2013%20d%C3%A9c_%202025%2C%2017_42_38%20(1).png" alt="Novogarden"></div>
     <div class="topbar-right">
+      <a class="ng-lien-communes" href="https://novogarden.github.io/communes.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>Portail collectivités
+      </a>
       <button class="notif-btn" onclick="navTo('notifs')" id="bell-btn">
         <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
         <span class="bell-badge" id="bell-badge">0</span>
@@ -2477,5 +2480,48 @@ window.ngVideoService=function(s,force){
   minuteur=setTimeout(fermer,120000); /* filet de sécurité */
 };
 </script>
+<style id="ng-tablette">
+/* Lien vers l'espace communes : tablette et ordinateur seulement. */
+.ng-lien-communes{display:none}
+/* ===== TABLETTE ET ORDINATEUR (>= 768 px) =====
+   Sur telephone rien ne change. Au-dela, l'appli occupe tout l'ecran :
+   les bandeaux verts prennent la largeur, le contenu reste sur une
+   colonne centree de 720 px (lisible), et l'accueil passe en mosaique. */
+@media (min-width:768px){
+  :root{--ng-col:720px}
+  #app{max-width:none;box-shadow:none}
+  .topbar{padding-left:28px;padding-right:28px}
+  .logo-name{font-size:22px}
+  .ng-lien-communes{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--dark-green);text-decoration:none;padding:8px 15px;border-radius:20px;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}
+  .ng-lien-communes svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ng-lien-communes:hover{background:#f2f8e8}
+  .bottom-nav{padding-left:max(0px,calc((100% - var(--ng-col))/2));padding-right:max(0px,calc((100% - var(--ng-col))/2))}
+  .nav-item svg{width:24px;height:24px}
+  .nav-label{font-size:10.5px}
+  /* Contenu de chaque ecran : colonne centree, le defilement reste sur toute la largeur. */
+  .screen>*:not(button):not(.ngv-grid){padding-left:max(20px,calc((100% - var(--ng-col))/2));padding-right:max(20px,calc((100% - var(--ng-col))/2))}
+  .screen>button{width:min(var(--ng-col),calc(100% - 32px))!important;margin-left:auto!important;margin-right:auto!important;align-self:center}
+  .sheet,.edit-date-sheet{max-width:560px}
+  .back-btn{left:max(14px,calc((100% - var(--ng-col))/2 - 50px))}
+  /* Accueil : la tonte en grand (2 x 2), les autres prestations en cases egales. */
+  .ngv-hero{padding-top:14px;padding-bottom:16px}
+  .ngv-hero .sub{font-size:11px}
+  .ngv-hero h2{font-size:19px}
+  .ngv-grid,.ngv-grid[data-n]{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:minmax(150px,1fr)!important;gap:10px;padding:10px;overflow-y:auto}
+  .ngv-grid>.ngv-tile,.ngv-grid>.ngv-tile.ngv-large,.ngv-grid[data-n]>.ngv-tile{grid-column:auto!important;grid-row:auto!important}
+  .ngv-tile{padding:16px;border-radius:6px}
+  .ngv-tile .lab{font-size:18px}
+  .ngv-tile .sub2{font-size:12.5px}
+  .ngv-tile .tag{font-size:11px;top:14px;right:14px;padding:4px 9px}
+  .ngv-tile svg.ico{width:34px;height:34px}
+}
+/* Paysage : 4 colonnes, la tonte prend 2 x 2 cases (9 tuiles = 3 rangees pleines). */
+@media (min-width:1024px) and (orientation:landscape){
+  .ngv-grid,.ngv-grid[data-n]{grid-template-columns:repeat(4,1fr)!important}
+  .ngv-grid[data-n]>.ngv-tile[data-ngv="tonte"],.ngv-grid>.ngv-tile[data-ngv="tonte"]{grid-column:span 2!important;grid-row:span 2!important}
+  .ngv-grid>.ngv-tile[data-ngv="tonte"] .lab{font-size:28px}
+  .ngv-grid>.ngv-tile[data-ngv="tonte"] .sub2{font-size:15px}
+}
+</style>
 </body>
 </html>
