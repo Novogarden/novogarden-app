@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-11",
+  "note": "Codes des bons cadeaux Novogarden. Chaque code vaut 1 tonte de pelouse jusqu'à 500 m² (prix du Pack Solo 0-500 m² de pricing.json), déduite du devis. Usage unique : l'appli refuse un code déjà enregistré dans un autre devis. Pour en ajouter, copier une ligne et changer code, origine et dates.",
+  "codes": [
+    { "code": "NOVO26RDC1", "origine": "Roue de la Chance – Les Vitrines de Flers (Noël 2026)", "debut": "2026-12-19", "fin": "2027-12-19" },
+    { "code": "NOVO26RDC2", "origine": "Roue de la Chance – Les Vitrines de Flers (Noël 2026)", "debut": "2026-12-19", "fin": "2027-12-19" },
+    { "code": "NOVO26HBJ1", "origine": "Handball Flers – grilles de Noël 2026", "debut": "2026-12-13", "fin": "2027-12-13" },
+    { "code": "NOVO26HBJ2", "origine": "Handball Flers – grilles de Noël 2026", "debut": "2026-12-13", "fin": "2027-12-13" },
+    { "code": "NOVO26RCJ1", "origine": "Rugby Club Flers Pays du Bocage – Movember 2026", "debut": "2026-11-15", "fin": "2027-11-15" },
+    { "code": "NOVO26RCJ2", "origine": "Rugby Club Flers Pays du Bocage – Movember 2026", "debut": "2026-11-15", "fin": "2027-11-15" },
+    { "code": "NOVO26GCJ1", "origine": "Golf de Clécy – Golf Santé Parkinson 2026", "debut": "2026-09-26", "fin": "2027-09-26" },
+    { "code": "NOVO26GCJ2", "origine": "Golf de Clécy – Golf Santé Parkinson 2026", "debut": "2026-09-26", "fin": "2027-09-26" }
+  ]
+}

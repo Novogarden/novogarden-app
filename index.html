@@ -235,6 +235,15 @@ html, body {
 .price-hl { background:#f2fce5; border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
 .price-hl .lbl { font-size:13px; font-weight:700; color:var(--dark-green); }
 .price-hl .amt { font-size:20px; font-weight:800; color:var(--dark-green); }
+.cadeau-box { border:2px dashed #e0a3a3; background:#fff6f5; border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+.cadeau-box .flabel { color:#9b1c1c; }
+.cadeau-row { display:flex; gap:8px; }
+.cadeau-row .finput { margin-bottom:0; text-transform:uppercase; letter-spacing:1px; }
+.cadeau-row button { flex-shrink:0; border:none; border-radius:12px; padding:0 16px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; background:#c62828; color:#fff; cursor:pointer; }
+.cadeau-msg { font-size:12px; font-weight:600; margin-top:8px; line-height:1.4; }
+.cadeau-msg.ok { color:var(--dark-green); }
+.cadeau-msg.ko { color:#b71c1c; }
+.price-hl .avant { font-size:12px; font-weight:600; color:var(--grey); text-decoration:line-through; margin-right:8px; }
 .cgv-row { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:12px; color:#555; font-weight:500; }
 .cgv-row input[type=checkbox] { margin-top:2px; accent-color:var(--green); width:16px; height:16px; flex-shrink:0; }
 .cgv-row a { color:var(--green); font-weight:700; }
@@ -566,7 +575,15 @@ html, body {
             <p style="font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Calendrier des tontes</p>
             <div id="recap-dates-list"></div>
           </div>
-          <div class="price-hl"><span class="lbl">Prix estimé TTC</span><span class="amt" id="sum-price">29,90&nbsp;€</span></div>
+          <div class="cadeau-box">
+            <label class="flabel" for="bk-cadeau">🎁 Vous avez un bon cadeau ?</label>
+            <div class="cadeau-row">
+              <input id="bk-cadeau" class="finput" type="text" autocomplete="off" autocapitalize="characters" placeholder="NOVO26…" onkeydown="if(event.key==='Enter'){event.preventDefault();appliquerCadeau();}">
+              <button type="button" id="bk-cadeau-btn" onclick="appliquerCadeau()">Appliquer</button>
+            </div>
+            <div class="cadeau-msg" id="bk-cadeau-msg"></div>
+          </div>
+          <div class="price-hl"><span class="lbl">Prix estimé TTC</span><span class="amt"><span class="avant" id="sum-price-avant" style="display:none"></span><span id="sum-price">29,90&nbsp;€</span></span></div>
           <p style="font-size:11px;color:var(--grey);margin-bottom:16px;font-weight:500;">Prix estimatif, confirmé après visite. TVA non applicable.</p>
           <p style="font-size:13px;font-weight:800;margin-bottom:12px;">Vos coordonnées</p>
           <div class="autofill-banner" id="autofill-banner">✅ Coordonnées pré-remplies depuis votre compte.</div>
@@ -852,7 +869,7 @@ const SESSIONS={1:1,2:5,3:10};
 const MFR=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MCAP=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const DSH=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-let bk={svc:1,surf:'',date:'',time:'',frequency:2,dates:[]};
+let bk={svc:1,surf:'',date:'',time:'',frequency:2,dates:[],cadeau:null};
 let _calY,_calM,_mcy=new Date().getFullYear(),_mcm=new Date().getMonth(),_mci=-1,_editField='',_unread=0,currentUser=null;
 
 /* ================================================================
@@ -1051,7 +1068,7 @@ function prefillBooking(){
 /* ================================================================
    BOOKING
    ================================================================ */
-function startBooking(n){bk={svc:n,surf:'',date:'',time:'',frequency:2,dates:[]};selSvc(n);navTo('booking');showStep(1);}
+function startBooking(n){bk={svc:n,surf:'',date:'',time:'',frequency:2,dates:[],cadeau:null};(function(){const i=document.getElementById('bk-cadeau'),b=document.getElementById('bk-cadeau-btn'),m=document.getElementById('bk-cadeau-msg');if(i){i.value='';i.disabled=false;}if(b)b.textContent='Appliquer';if(m){m.textContent='';m.className='cadeau-msg';}})();selSvc(n);navTo('booking');showStep(1);}
 function selSvc(n){
   bk.svc=n;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
   const el=document.getElementById('o'+n);if(el)el.classList.add('sel');
@@ -1069,7 +1086,7 @@ function showStep(n){
   if(n===3){initCal();checkS3();}
   if(n===4){prefillBooking();buildRecap();checkS4();}
 }
-function getPrice(){
+function prixBrut(){
   /* Lecture directe de la grille tarifaire : source unique de verite. */
   if(!window.NGPricing||!NGPricing.isReady())return '—';
   const cle=PALIER_IDX[bk.svc-1], tr=NGPricing.getTranches('tonte');
@@ -1082,6 +1099,43 @@ function getPrice(){
   if(!t)return 'Sur devis';
   const v=t[cle];
   return (t.devis||v==null)?'Sur devis':NGPricing.formatEUR(v);
+}
+
+/* Montant numérique du devis (null si « À partir de » / « Sur devis »). */
+function prixNum(){
+  if(!window.NGPricing||!NGPricing.isReady()||!bk.surf)return null;
+  const t=NGPricing.getTranches('tonte')[SURF_IDX[bk.surf]];
+  if(!t||t.devis)return null;
+  const v=t[PALIER_IDX[bk.svc-1]];return v==null?null:v;
+}
+/* Prix affiché et transmis : tient compte du bon cadeau (−1 tonte ≤ 500 m²). */
+function getPrice(){
+  const brut=prixBrut();
+  if(!bk.cadeau)return brut;
+  const v=prixNum();
+  if(v==null)return brut+' − bon cadeau '+NGPricing.formatEUR(bk.cadeau.valeur);
+  const net=Math.max(0,Math.round((v-bk.cadeau.valeur)*100)/100);
+  return net===0?'0,00 € — offert (bon cadeau)':NGPricing.formatEUR(net)+' (bon cadeau déduit)';
+}
+function majPrixCadeau(){
+  const av=document.getElementById('sum-price-avant'),sp=document.getElementById('sum-price');
+  const v=prixNum(),avec=!!(bk.cadeau&&v!=null);
+  if(av){av.textContent=avec?prixBrut():'';av.style.display=avec?'':'none';}
+  if(sp){
+    if(avec){const net=Math.max(0,Math.round((v-bk.cadeau.valeur)*100)/100);sp.textContent=net===0?'Offert 🎁':NGPricing.formatEUR(net);}
+    else sp.textContent=getPrice();
+  }
+}
+async function appliquerCadeau(){
+  const inp=document.getElementById('bk-cadeau'),msg=document.getElementById('bk-cadeau-msg'),btn=document.getElementById('bk-cadeau-btn');
+  if(bk.cadeau){bk.cadeau=null;inp.value='';inp.disabled=false;btn.textContent='Appliquer';msg.textContent='';msg.className='cadeau-msg';majPrixCadeau();return;}
+  if(!window.NGCadeau){msg.textContent='Indiquez le code dans la note, il sera appliqué à la validation.';msg.className='cadeau-msg ko';return;}
+  btn.disabled=true;
+  const r=await NGCadeau.verifier(inp.value);
+  btn.disabled=false;
+  msg.textContent=r.message;msg.className='cadeau-msg '+(r.ok?'ok':'ko');
+  if(r.ok){bk.cadeau={code:r.code,origine:r.origine,valeur:r.valeur};inp.value=r.code;inp.disabled=true;btn.textContent='Retirer';}
+  majPrixCadeau();
 }
 
 function checkS2(){const a=document.getElementById('addr').value.trim();const c=document.getElementById('city').value.trim();const z=document.getElementById('zip').value.trim();const btn=document.getElementById('btn-s2');if(btn)btn.disabled=!(bk.surf&&a&&c&&/^\d{5}$/.test(z));}
@@ -1117,7 +1171,7 @@ function buildRecap(){
   const a=document.getElementById('addr').value,c=document.getElementById('city').value,z=document.getElementById('zip').value;
   document.getElementById('sum-addr').textContent=(a||c)?[a,(z?z+' ':'')+c].filter(Boolean).join(', '):'—';
   document.getElementById('sum-time').textContent=bk.time||'—';
-  document.getElementById('sum-price').textContent=getPrice();
+  majPrixCadeau();
   if(bk.svc>1&&bk.dates.length>1){
     document.getElementById('sum-date').textContent='Voir calendrier ci-dessous';
     const rd=document.getElementById('recap-dates');rd.style.display='block';
@@ -1167,15 +1221,16 @@ async function doConfirm(){
     '  Créneau: '+bk.time+
     datesLine+'\n\n'+
     'TARIF ESTIMÉ : '+getPrice()+'\n\n'+
+    (bk.cadeau?'🎁 BON CADEAU : '+bk.cadeau.code+' ('+bk.cadeau.origine+') — 1 tonte ≤ 500 m² offerte, '+NGPricing.formatEUR(bk.cadeau.valeur)+' déduits\n\n':'')+
     (note?'NOTE CLIENT : '+note+'\n\n':'')+
     '─────────────────────────────\n'+
     '✅ Valider la commande (facture + lien de paiement) :\n'+
     'https://novogarden.github.io/novogarden-app/?valider='+devisRef+'\n\n'+
     'Devis généré le '+new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
-  const champs={_subject:'[Devis Novogarden] '+name+' – '+svcLbl+' – Réf. '+devisRef,_captcha:'false',_template:'table',name:name,email:email,phone:phone,message:message};
+  const champs={_subject:'[Devis Novogarden] '+(bk.cadeau?'🎁 '+bk.cadeau.code+' – ':'')+name+' – '+svcLbl+' – Réf. '+devisRef,_captcha:'false',_template:'table',name:name,email:email,phone:phone,message:message};
   /* Double canal : mail (FormSubmit) ET base Supabase. */
   const mailOk=await NGDemandes.mailAjax(champs);
-  const baseOk=await NGDemandes.sauver('devis','Devis '+devisRef+' – '+name,{reference:devisRef,nom:name,email:email,telephone:phone,adresse:addr,formule:svcLbl,tarif:getPrice(),message:message},null,mailOk);
+  const baseOk=await NGDemandes.sauver('devis','Devis '+devisRef+' – '+name,{reference:devisRef,nom:name,email:email,telephone:phone,adresse:addr,formule:svcLbl,tarif:getPrice(),message:message,code_cadeau:bk.cadeau?bk.cadeau.code:null},null,mailOk);
   if(mailOk||baseOk){fillSuccess(devisRef,email,null);}
   else{
     eb.textContent='Erreur d\'envoi. Veuillez réessayer ou contacter contact@novogardenhub.com';
@@ -2370,6 +2425,7 @@ body.ngv-teinte .nav-item.active svg{fill:none;stroke:var(--svc)}
 <script src="js/ng-admin.js"></script>
 <script src="js/ng-clients.js"></script>
 <script src="js/ng-factures.js"></script>
+<script src="js/ng-cadeau.js"></script>
 <script>/* Image de pack qui ne charge pas (réseau faible) : on réessaie 2 fois. */
 document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.card-img-wrap,.opt-icon'))return;
 var n=+(i.dataset.essai||0);if(n>=2)return;i.dataset.essai=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+Date.now();},800*(n+1));},true);</script>

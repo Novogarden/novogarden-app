@@ -74,14 +74,27 @@
         var deja = q.data && q.data[0];
         if (deja) { apresValidation(deja); return; }
         var cal = calendrier(x.message);
+        var codeC = x.code_cadeau || ((String(x.message || '').match(/BON CADEAU : (NOVO[0-9A-Z]+)/) || [])[1]);
+        var offert = codeC && centsDe(x.tarif) === 0;
         fenetre('<h2>Commande ' + esc(ref) + '</h2>'
+          + (codeC ? '<div class="ngf-bloc" id="ngf-cadeau" style="border:2px dashed #c62828;background:#fff6f5">🎁 <strong>Bon cadeau ' + esc(codeC) + '</strong><br>1 tonte ≤ 500 m² offerte, déjà déduite du tarif.<br><small id="ngf-cadeau-etat">Vérification de l’usage du code…</small></div>' : '')
           + '<div class="ngf-bloc"><strong>' + esc(x.nom) + '</strong><br>' + esc(x.email) + ' · ' + esc(x.telephone) + '<br>' + esc(x.adresse) + '</div>'
           + '<div class="ngf-bloc"><strong>' + esc(x.formule) + '</strong><br>' + cal.map(esc).join('<br>') + '</div>'
           + '<label class="ngf-lab">Montant TTC (€)</label>'
           + '<input id="ngf-mt" class="ngc-in" inputmode="decimal" value="' + (centsDe(x.tarif) ? (centsDe(x.tarif) / 100).toFixed(2).replace('.', ',') : '') + '">'
           + '<p class="ngf-note">TVA non applicable, art. 293 B du CGI. Tarif du devis : ' + esc(x.tarif) + '</p>'
-          + '<button type="button" class="ngc-btn ngf-ok" id="ngf-go">✅ OK pour commande</button>'
-          + '<p class="ngf-note">La facture est créée et le mail de confirmation, avec le bouton de paiement, part aussitôt au client.</p>');
+          + (offert
+            ? '<p class="ngf-note"><strong>Prestation entièrement offerte : rien à facturer ni à encaisser.</strong> Planifiez la tonte et confirmez le rendez-vous au client par téléphone ou par mail.</p>'
+            : '<button type="button" class="ngc-btn ngf-ok" id="ngf-go">✅ OK pour commande</button>'
+              + '<p class="ngf-note">La facture est créée et le mail de confirmation, avec le bouton de paiement, part aussitôt au client.</p>'));
+        if (codeC && global.NGCadeau) {
+          NGCadeau.dejaUtilise(codeC, d.id).then(function (refs) {
+            var e = document.getElementById('ngf-cadeau-etat'); if (!e) return;
+            if (refs.length) { e.innerHTML = '⚠️ <strong>Code déjà utilisé</strong> pour : ' + refs.map(esc).join(', ') + '. Bon à usage unique : vérifiez avant de valider.'; e.style.color = '#b71c1c'; }
+            else { e.textContent = '✅ Première utilisation de ce code.'; e.style.color = '#2e7d1e'; }
+          });
+        }
+        if (offert) return;
         document.getElementById('ngf-go').onclick = function () {
           var cents = centsDe(document.getElementById('ngf-mt').value);
           if (cents < 50) { toast('Montant invalide.'); return; }
