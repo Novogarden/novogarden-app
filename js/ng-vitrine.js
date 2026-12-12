@@ -187,6 +187,17 @@
   function combler(g, contact) {
     if (!contact) return;
     var cols = (getComputedStyle(g).gridTemplateColumns || '').split(' ').filter(Boolean).length || 2;
+    /* Tablette en portrait (3 colonnes) : les deux tontes prennent toute la
+       largeur et le reseau une seule case, sinon il reste des trous. */
+    var impair = cols % 2 === 1;
+    ['tonte', 'tonte-pro'].forEach(function (id) {
+      var e = g.querySelector('[data-ngv="' + id + '"]');
+      if (!e) return;
+      if (impair) e.style.setProperty('grid-column', 'span ' + cols, 'important');
+      else e.style.removeProperty('grid-column');
+    });
+    var r = g.querySelector('[data-ngv="reseau"]');
+    if (r) { if (impair) r.style.setProperty('grid-column', 'span 1', 'important'); else r.style.removeProperty('grid-column'); }
     var cases = 0;
     [].slice.call(g.children).forEach(function (e) {
       if (e === contact || getComputedStyle(e).display === 'none') return;
@@ -249,11 +260,19 @@
     var v = document.getElementById('volets');
     if (!v || !global.MutationObserver) return;
     var t = null;
-    new MutationObserver(function () {
+    new MutationObserver(function (rs) {
       if (enCours) return;
+      /* On ne reagit qu'aux changements utiles : ajout/retrait de cases dans la
+         grille ou changement de visibilite (classe ngv-hors-zone). */
+      var utile = rs.some(function (r) {
+        if (r.type === 'childList') return r.target.classList && (r.target.classList.contains('ngv-grid') || r.target.id === 'volets');
+        return r.attributeName === 'class' && r.target.hasAttribute && r.target.hasAttribute('data-ngv')
+          && ((r.oldValue || '').indexOf('ngv-hors-zone') >= 0) !== r.target.classList.contains('ngv-hors-zone');
+      });
+      if (!utile) return;
       clearTimeout(t);
       t = setTimeout(arranger, 30);
-    }).observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }).observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
     global.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(arranger, 120); });
   }
 

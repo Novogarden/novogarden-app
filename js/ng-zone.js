@@ -178,6 +178,12 @@
       p.className = 'ngv-zone';
       hero.appendChild(p);
     }
+    /* Le bandeau vit dans #volets, que surveille observer() : le redessiner
+       a l'identique relancait appliquer() en boucle (16 fois par seconde),
+       ce qui figeait l'affichage sur iPad. On ne touche a rien s'il est a jour. */
+    var cleB = dept ? ('d:' + dept) : 'x';
+    if (p.getAttribute('data-k') === cleB && p.querySelector('#ngv-chg')) { return; }
+    p.setAttribute('data-k', cleB);
     p.textContent = '';
     var b = document.createElement('button');
     b.type = 'button';
