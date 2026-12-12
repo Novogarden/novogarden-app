@@ -376,6 +376,119 @@ html, body {
 
 .inv-item[data-ref]{touch-action:pan-y;user-select:none;}
 </style>
+<style id="ng-vitrine-css">
+/* ===== Vitrine 12/12/2026 (js/ng-vitrine.js) ===== */
+html.ng-pre .ngv-grid{visibility:hidden}
+html.ng-grand{zoom:1.15}
+html.ng-sans-zone .ngv-grid>[data-ngv="tonte"],html.ng-sans-zone .ngv-grid>[data-ngv="tonte-pro"],html.ng-sans-zone .ngv-grid>[data-ngv="topographie"],html.ng-sans-zone .ngv-grid>[data-ngv="drone"],html.ng-sans-zone .ngv-grid>[data-ngv="confiance"]{display:none!important}
+#volets .ngv-grid>.ngv-tile.ng-wide,#volets .ngv-grid[data-n]>.ngv-tile.ng-wide{grid-column:span 2!important}
+#volets .ngv-grid>.ngv-tile.ng-wide.ngv-hors-zone{display:none!important}
+#volets .ngv-grid>.ngv-tile.ngv-large:not(.ng-wide){grid-column:auto!important}
+.ngv-tile .sub2 b{font-size:1.12em;font-weight:800}
+a.ngv-tile{text-decoration:none}
+.ng-pro{background-image:linear-gradient(90deg,rgba(20,32,8,.82) 0%,rgba(20,32,8,.45) 45%,rgba(0,0,0,0) 70%),url("assets/tonte_pro.jpg");background-size:cover;background-position:65% 25%}
+.ng-pill{display:inline-block;margin-top:8px;background:#fff;color:#3d5c18;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.ng-light{background:#fff!important;color:#14140F!important;box-shadow:inset 0 0 0 1px #e6e3da;cursor:default}
+.ng-light .lab,.ng-light .sub2{text-shadow:none!important}
+.ng-conf,.ng-avis{padding:0!important}
+.ng-conf .hd{position:absolute;left:14px;right:14px;top:12px;z-index:3}
+.ng-conf .hd .t,.ng-avis .hd2{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5a8e1e}
+.ng-stage{position:absolute;left:0;right:0;top:32px;bottom:32px;perspective:800px}
+.ng-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:rotateY(-90deg);backface-visibility:hidden;animation:ngflip 15s infinite}
+@keyframes ngflip{0%{opacity:0;transform:rotateY(-90deg)}3%{opacity:1;transform:rotateY(0)}17%{opacity:1;transform:rotateY(0)}20%{opacity:0;transform:rotateY(90deg)}100%{opacity:0;transform:rotateY(90deg)}}
+.ng-face img{max-height:78%;max-width:78%;object-fit:contain}
+.ng-face .blk{border-radius:10px;padding:6px 10px;height:78%;display:flex;align-items:center}
+.ng-face .blk img{max-height:100%;max-width:100%}
+.ng-face .wm{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ng-face .wm b{font-size:20px;font-weight:900;color:#2f7d32;letter-spacing:.04em;text-align:center}
+.ng-face .wm img{max-height:34px;max-width:150px}
+.ng-cap{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:center;gap:8px;z-index:3}
+.ng-caps{position:relative;flex:1;height:14px}
+.ng-caps span{position:absolute;left:0;top:0;font-size:11px;font-weight:700;color:#555;opacity:0;animation:ngcap 15s infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@keyframes ngcap{0%{opacity:0}3%,17%{opacity:1}20%,100%{opacity:0}}
+.ng-dots{display:flex;gap:4px}
+.ng-dots i{width:5px;height:5px;border-radius:3px;background:#d6d3ca;animation:ngdot 15s infinite}
+@keyframes ngdot{0%,19%{background:#7DB532;width:14px}20%,100%{background:#d6d3ca;width:5px}}
+.ng-avis .hd2{position:absolute;left:14px;top:14px}
+.ng-avis .g{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#4285F4}
+.ng-avis .note{position:absolute;left:14px;top:34px;display:flex;align-items:center;gap:7px}
+.ng-avis .note b{font-size:20px;font-weight:800;color:#14140F}
+.ng-avis .stars{display:flex;gap:2px}
+.ng-avis .stars svg{width:15px;height:15px;fill:#F4B400}
+.ng-avis .nb{font-size:11px;font-weight:600;color:#808080}
+.ng-avis .qs{position:absolute;left:14px;right:14px;top:64px;bottom:44px}
+.ng-avis .q{position:absolute;left:0;right:0;top:0;font-size:13px;line-height:1.35;font-weight:500;color:#333;font-style:italic;opacity:0;animation:ngcap 20s infinite;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.ng-avis .q i{display:block;font-style:normal;font-weight:700;font-size:11px;color:#5a8e1e;margin-top:4px}
+.ng-avis .cta2{position:absolute;left:14px;bottom:10px;display:inline-block;border:1.5px solid #7DB532;color:#5a8e1e;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;text-decoration:none;background:#fff}
+.ng-res{background:linear-gradient(135deg,#14140F 0%,#2b2b22 60%,#3d5c18 140%)!important;color:#fff}
+.ng-res .net{position:absolute;right:-10px;top:-10px;width:45%;height:120%;opacity:.5;pointer-events:none}
+.ng-cta{display:inline-block;margin-top:8px;background:#7DB532;color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+.ng-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:14px 10px 18px;font-size:11.5px;font-weight:600;color:#808080}
+.ng-foot a{color:#808080;text-decoration:none}
+.ng-foot .c{width:100%;text-align:center;font-size:10.5px;color:#a3a39a;margin-top:2px}
+@media (max-width:767px){
+  .ng-conf .hd .t,.ng-avis .hd2{font-size:9px;letter-spacing:.06em;white-space:nowrap}
+  .ng-stage{top:28px;bottom:30px}
+  .ng-caps span{font-size:10px}
+  .ng-dots{display:none}
+  .ng-avis .q{font-size:10.5px;-webkit-line-clamp:2}
+  .ng-avis .q i,.ng-avis .nb{display:none}
+  .ng-avis .note{top:28px}.ng-avis .note b{font-size:16px}.ng-avis .stars svg{width:12px;height:12px}
+  .ng-avis .qs{top:54px;bottom:40px}
+  .topbar{position:relative}
+  .ng-aa-barre{position:absolute;top:8px;right:14px}
+  .ng-aa-barre button{min-width:30px!important;height:28px!important;font-size:12px!important}
+  .ng-aa-barre button.big{font-size:15px!important}
+}
+/* La grille ne se tasse plus : c'est l'ecran qui defile, pied de page compris */
+#volets{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#volets .ngv-grid{flex:0 0 auto!important;overflow:visible!important;grid-auto-rows:minmax(132px,auto)!important}
+#volets .ngv-grid>[data-ngv="tonte"],#volets .ngv-grid>[data-ngv="tonte-pro"]{min-height:150px}
+
+@media (min-width:768px){#volets .ngv-grid,#volets .ngv-grid[data-n]{grid-auto-rows:minmax(185px,auto)!important}}
+/* Bandeau plus compact sur PC */
+@media (min-width:768px){
+  .topbar{padding-top:14px!important;padding-bottom:4px!important}
+  .ngv-hero{padding-top:0!important;padding-bottom:10px!important}
+  .ngv-hero .sub{display:none!important}
+  .ngv-hero h2{font-size:17px!important;margin:0!important}
+}
+@media (min-width:1024px) and (orientation:landscape){
+  #volets .ngv-grid[data-n]>.ngv-tile[data-ngv="tonte"],#volets .ngv-grid>.ngv-tile[data-ngv="tonte"]{grid-row:span 1!important;grid-column:span 2!important}
+  #volets .ngv-grid>.ngv-tile[data-ngv="tonte"] .lab,.ng-pro .lab{font-size:24px!important}
+}
+/* Selecteur de taille */
+.ng-aa{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
+.ng-aa button{border:none;background:transparent;color:#fff;font:inherit;font-weight:800;border-radius:999px;min-width:38px;height:32px;font-size:14px;cursor:pointer}
+.ng-aa button.big{font-size:18px}
+.ng-aa button.on{background:#fff;color:#3d5c18}
+/* Ecran d'accueil */
+.ng-acc{position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 50% 0%,#8dc83a 0%,#5a8e1e 55%,#2f4a14 100%);display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;color:#fff;padding:24px;overflow-y:auto;transition:opacity .4s ease}
+.ng-acc.sort{opacity:0;pointer-events:none}
+.ng-acc .box{width:100%;max-width:420px;text-align:center;animation:ngmonte .5s ease both}
+@keyframes ngmonte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ng-acc img{height:44px;margin-bottom:28px}
+.ng-acc h1{font-size:26px;font-weight:800;margin:0 0 8px;line-height:1.2;color:#fff}
+.ng-acc p{font-size:14px;font-weight:500;opacity:.92;margin:0 0 26px;line-height:1.45;color:#fff}
+.ng-acc .loc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#3d5c18;border:none;border-radius:16px;padding:17px;font:inherit;font-size:16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer}
+.ng-acc .loc svg{width:22px;height:22px;stroke:#5a8e1e;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ng-acc .err{margin-top:10px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.ng-acc .ou{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:12px;font-weight:700;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
+.ng-acc .ou:before,.ng-acc .ou:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.35)}
+.ng-acc .disc{font-size:13px;font-weight:500;opacity:.92;margin:-4px 0 12px;line-height:1.4}
+.ng-acc .cp{display:flex;gap:8px}
+.ng-acc .cp select{appearance:none;-webkit-appearance:none;flex:1;min-width:0;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;color:#fff;border-radius:14px;padding:14px 40px 14px 16px;font:inherit;font-size:15px;font-weight:600}
+.ng-acc .cp select option{color:#14140F}
+.ng-acc .cp .ok{border:none;border-radius:14px;padding:0 20px;background:#14140F;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.ng-acc .tard{margin-top:22px;width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.4);border-radius:14px;padding:13px;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ng-acc .mini{margin-top:8px;font-size:12.5px;opacity:.8}
+.ng-aa-acc{position:absolute;top:18px;right:18px;background:rgba(0,0,0,.18);border:none;padding:5px 6px 5px 14px}
+.ng-aa-acc span{font-size:12px;font-weight:700;margin-right:6px}
+.ng-aa-acc button{min-width:44px;height:36px;font-size:15px}
+.ng-aa-acc button.big{font-size:19px}
+</style>
+<script>(function(){try{document.documentElement.classList.add('ng-pre');if(localStorage.getItem('ng_taille')==='grand')document.documentElement.classList.add('ng-grand');}catch(e){}setTimeout(function(){document.documentElement.classList.remove('ng-pre')},6000);})();</script>
+
 </head>
 <body>
 <div id="app">
@@ -2431,6 +2544,7 @@ document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!==
 var n=+(i.dataset.essai||0);if(n>=2)return;i.dataset.essai=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+Date.now();},800*(n+1));},true);</script>
   <script src="js/ng-notifs.js"></script>
   <script src="js/ng-zone.js"></script>
+  <script src="js/ng-vitrine.js"></script>
   <script src="js/ng-video.js"></script>
 <script>
 /* Un lien venu de partenaire.html demande directement l'ecran d'inscription.

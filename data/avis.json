@@ -1,0 +1,14 @@
+{
+  "_note": "Extraits fideles des avis Google (fiche Novogarden). Pas de date affichee. Mettre a jour note et nombre quand de nouveaux avis arrivent.",
+  "note": "5,0",
+  "nombre": 5,
+  "voir": "https://www.google.com/maps?cid=8678872300638126900",
+  "ecrire": "https://www.google.com/maps?cid=8678872300638126900",
+  "avis": [
+    { "texte": "Intervention rapide et très efficace. La pelouse a été tondue parfaitement, avec un résultat propre et soigné.", "auteur": "Gautier B." },
+    { "texte": "Très satisfait du service de Novogarden, et une très bonne communication. La tonte de ma pelouse est impeccable !", "auteur": "Chris F." },
+    { "texte": "Travail propre et efficace. Personnel très professionnel et à l'écoute.", "auteur": "Armand P." },
+    { "texte": "J’ai fait appel aux services de Novogarden et je suis pleinement satisfait de mon expérience.", "auteur": "Jean-François L." },
+    { "texte": "Super job ! Très efficace.", "auteur": "Christopher H." }
+  ]
+}

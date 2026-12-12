@@ -1,0 +1,10 @@
+{
+  "_note": "Un partenaire n'apparait dans l'appli que si accord = true (accord ecrit recu) et si le visiteur est dans l'un de ses departements.",
+  "partenaires": [
+    { "id": "ange", "nom": "Boulangerie Ange", "role": "Client", "logo": "assets/partenaires/ange.png", "fond": "#000", "depts": ["61"], "accord": false },
+    { "id": "flers-agglo-commerce", "nom": "Flers Agglo Commerce", "role": "Partenaire", "logo": "assets/partenaires/flers-agglo-commerce.png", "depts": ["61"], "accord": false },
+    { "id": "vitrines-de-flers", "nom": "Les Vitrines de Flers", "role": "Membre", "logo": "assets/partenaires/vitrines-de-flers.png", "depts": ["61"], "accord": false },
+    { "id": "eco-defis", "nom": "ECO DÉFIS", "role": "Label", "texte": "ECO DÉFIS", "logo": "assets/partenaires/cma-normandie.png", "depts": ["61"], "accord": false },
+    { "id": "rugby-club-flers", "nom": "Rugby Club Flers Pays du Bocage", "role": "Nous soutenons", "logo": "", "depts": ["61"], "accord": false }
+  ]
+}

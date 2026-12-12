@@ -120,8 +120,12 @@
 
   /* ---------- application a l'ecran ---------- */
 
+  /* Cases de la vitrine (js/ng-vitrine.js) : toujours visibles, sauf la
+     tonte pro qui suit la couverture de la tonte. */
+  var TOUJOURS = ['contact', 'video', 'cours', 'avis', 'reseau', 'confiance'];
   function estCouvert(id) {
     if (!couverts) return true;              /* inconnu : on ne masque rien */
+    if (id === 'tonte-pro') id = 'tonte';
     return couverts.indexOf(normal(id)) >= 0;
   }
 
@@ -129,7 +133,7 @@
     var visibles = 0;
     document.querySelectorAll('[data-ngv]').forEach(function (t) {
       var id = t.getAttribute('data-ngv');
-      var ok = (id === 'contact') || (id === 'video') || (id === 'cours') || estCouvert(id);
+      var ok = TOUJOURS.indexOf(id) >= 0 || estCouvert(id);
       t.classList.toggle('ngv-hors-zone', !ok);
       /* Vestige de la version grisee : on nettoie s'il en reste. */
       var marque = t.querySelector('.ngv-zone-note');
@@ -301,7 +305,7 @@
      evite un ecran vide si la base ne repond pas. */
   function masquer() {
     document.body.classList.add('ngv-attente');
-    setTimeout(devoiler, 1800);
+    setTimeout(devoiler, 4000);
   }
 
   function devoiler() {
@@ -353,7 +357,7 @@
       var t = e.target && e.target.closest ? e.target.closest('[data-ngv]') : null;
       if (!t) return;
       var id = t.getAttribute('data-ngv');
-      if (id === 'contact' || id === 'video' || id === 'cours' || estCouvert(id)) return;
+      if (TOUJOURS.indexOf(id) >= 0 || estCouvert(id)) return;
       e.preventDefault();
       e.stopPropagation();
       var nom = NOMS[normal(id)] || 'Cette prestation';
