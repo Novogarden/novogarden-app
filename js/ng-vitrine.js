@@ -202,7 +202,7 @@
     b.href = 'partenaire.html';
     b.innerHTML = '<svg class="net" viewBox="0 0 200 200" fill="none" stroke="#7DB532" stroke-width="1.4" aria-hidden="true"><circle cx="150" cy="40" r="7" fill="#7DB532"/><circle cx="90" cy="80" r="5" fill="#7DB532"/><circle cx="170" cy="120" r="6" fill="#7DB532"/><circle cx="110" cy="160" r="5" fill="#7DB532"/><circle cx="60" cy="140" r="4" fill="#7DB532"/><circle cx="185" cy="185" r="4" fill="#7DB532"/><path d="M150 40L90 80L170 120L110 160L60 140L90 80M150 40L170 120L185 185L110 160"/></svg>'
       + '<div class="tag">Nouveau</div><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 4.5M12 11.5l5.5 4.5"/></svg>'
-      + '<div><div class="lab">Rejoindre le réseau</div><div class="sub2">Apporteurs d’affaires et prestataires</div><span class="ng-cta">Devenir partenaire</span></div>';
+      + '<div><div class="lab">Devenez apporteur d’affaires</div><div class="sub2">15 % sur chaque client que vous nous recommandez</div><span class="ng-cta">Découvrir le programme</span></div>';
     return b;
   }
 
