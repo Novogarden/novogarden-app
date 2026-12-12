@@ -47,8 +47,7 @@ header::before{content:'';position:absolute;inset:0;
 header::after{content:'';position:absolute;bottom:-24px;left:0;right:0;height:48px;
   background:var(--cream);border-radius:50% 50% 0 0}
 header .wrap{position:relative;z-index:1}
-.marque{font-size:20px;font-weight:800;letter-spacing:.04em;margin-bottom:26px}
-.marque span{border-bottom:2px solid var(--green);padding-bottom:2px}
+.marque{display:inline-block;margin-bottom:26px}.marque img{height:34px;display:block}
 .chapeau{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
   border-radius:999px;padding:5px 14px;font-size:11.5px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;margin-bottom:16px}
@@ -113,7 +112,7 @@ footer .haut{color:#fff;font-weight:700;margin-bottom:7px;font-size:15px}
 
 <header>
   <div class="wrap">
-    <div class="marque">Novo<span>garden</span></div>
+    <a class="marque" href="./" aria-label="Novogarden — accueil"><img src="assets/logo-novogarden.png" alt="Novogarden"></a>
     <p class="chapeau">Programme apporteurs d’affaires</p>
     <h1>Recommandez Novogarden.<br>Touchez <em>15 %</em> sur chaque client apporté.</h1>
     <p class="sous">Vous connaissez quelqu’un qui a une pelouse à tondre, un terrain à relever

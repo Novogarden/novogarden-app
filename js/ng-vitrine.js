@@ -95,6 +95,26 @@
     });
     return d;
   }
+  /* Le logo du bandeau ramene a l'accueil, comme sur tout site. */
+  function logoAccueil() {
+    var l = document.querySelector('.topbar .logo-row');
+    if (!l || l.getAttribute('data-ng-accueil')) return;
+    l.setAttribute('data-ng-accueil', '1');
+    l.setAttribute('role', 'link');
+    l.setAttribute('tabindex', '0');
+    l.setAttribute('aria-label', 'Retour à l’accueil');
+    l.style.cursor = 'pointer';
+    var go = function () {
+      var h = document.getElementById('nav-home');
+      if (h) h.click();
+      var v = document.getElementById('volets');
+      if (v) v.scrollTop = 0;
+      global.scrollTo(0, 0);
+    };
+    l.addEventListener('click', go);
+    l.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  }
+
   function poserSelecteurBandeau() {
     var r = document.querySelector('.topbar-right');
     if (!r || r.querySelector('.ng-aa')) return;
@@ -450,6 +470,7 @@
 
   function demarrer() {
     poserSelecteurBandeau();
+    logoAccueil();
     appliquerTaille();
     var memo = zoneMemo();
     var tard = lsGet(CLE_TARD);
