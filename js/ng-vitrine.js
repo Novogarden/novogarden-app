@@ -22,6 +22,30 @@
   var SUR_PLACE = ['tonte', 'tonte-pro', 'topographie', 'drone'];
 
   var PART = null, AVIS = null, DEPTS = null;
+  /* Videos de presentation par case : revoir a volonte (bouton ▶ en haut). */
+  var VIDEOS = {
+    'tonte-pro': { video: 'assets/tuto_communes.mp4', videoPoster: 'assets/tuto_communes_poster.jpg' },
+    'reseau': { video: 'assets/apporteur.mp4', videoPoster: 'assets/apporteur_poster.jpg' }
+  };
+
+  function boutonsVideo(g) {
+    [].slice.call(g.querySelectorAll('.ngv-tile[data-ngv]')).forEach(function (t) {
+      var id = t.getAttribute('data-ngv');
+      var vd = VIDEOS[id];
+      if (!vd || t.querySelector('.ng-play')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ng-play';
+      b.setAttribute('aria-label', 'Voir la vidéo');
+      b.innerHTML = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>';
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (global.ngVideoService) global.ngVideoService({ id: id, video: vd.video, videoPoster: vd.videoPoster }, true);
+      }, true);
+      t.classList.add('ng-a-video');
+      t.appendChild(b);
+    });
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -281,6 +305,7 @@
       var pareil = voulu.length === actuel.length && voulu.every(function (e, i) { return actuel[i] === e; });
       if (!pareil) voulu.forEach(function (e) { g.appendChild(e); });
       combler(g, contact);
+      boutonsVideo(g);
       piedDePage(v);
     } finally {
       setTimeout(function () { enCours = false; }, 0);
@@ -430,7 +455,8 @@
     var tard = lsGet(CLE_TARD);
     if (!memo && tard) sansZone(true);
 
-    Promise.all([charger('data/partenaires.json'), charger('data/avis.json'), charger('data/departements.json')]).then(function (r) {
+    Promise.all([charger('data/partenaires.json'), charger('data/avis.json'), charger('data/departements.json'), charger('data/services.json')]).then(function (r) {
+      (r[3] && r[3].services || []).forEach(function (s) { if (s.video) VIDEOS[s.id] = { video: s.video, videoPoster: s.videoPoster || '' }; });
       PART = r[0] && r[0].partenaires ? r[0].partenaires : [];
       AVIS = r[1];
       DEPTS = r[2] && r[2].departements ? r[2].departements : null;

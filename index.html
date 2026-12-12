@@ -459,6 +459,12 @@ a.ngv-tile{text-decoration:none}
   #volets .ngv-grid[data-n]>.ngv-tile[data-ngv="tonte"],#volets .ngv-grid>.ngv-tile[data-ngv="tonte"]{grid-row:span 1!important;grid-column:span 2!important}
   #volets .ngv-grid>.ngv-tile[data-ngv="tonte"] .lab,.ng-pro .lab{font-size:24px!important}
 }
+/* Bouton ▶ pour revoir la video d'une case */
+.ng-play{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .15s}
+.ng-play:active{transform:scale(.9)}
+.ng-play svg{width:11px;height:13px;fill:#3d5c18;margin-left:2px}
+.ngv-tile.ng-a-video .tag{right:52px!important}
+@media (min-width:768px){.ng-play{top:14px;right:14px;width:38px;height:38px}.ngv-tile.ng-a-video .tag{right:60px!important}}
 /* Tuto portail sur telephone */
 .ng-tuto{position:fixed;inset:0;z-index:10001;background:rgba(10,18,6,.78);display:flex;align-items:center;justify-content:center;padding:14px;font-family:Montserrat,sans-serif;animation:ngfond .25s ease}
 @keyframes ngfond{from{opacity:0}to{opacity:1}}
