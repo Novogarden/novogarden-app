@@ -166,7 +166,24 @@
     return b;
   }
 
+  /* Sur telephone : le tuto se joue dans le meme lecteur plein ecran, avec le
+     son, que les autres videos de l'appli ; l'invitation a passer sur
+     ordinateur s'affiche a la fin. */
   function tutoPortail() {
+    var vd = VIDEOS['tonte-pro'];
+    if (global.ngVideoService && vd) {
+      global.ngVideoService({ id: 'tonte-pro', video: vd.video, videoPoster: vd.videoPoster }, true);
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        if (!document.getElementById('ngIntro') || n > 1500) { clearInterval(t); invitationPortail(); }
+      }, 200);
+      return;
+    }
+    invitationPortail();
+  }
+
+  function invitationPortail() {
     if (document.querySelector('.ng-tuto')) return;
     var ov = document.createElement('div');
     ov.className = 'ng-tuto';
@@ -175,14 +192,15 @@
     ov.innerHTML = '<div class="box">'
       + '<button type="button" class="x" aria-label="Fermer">×</button>'
       + '<div class="t">Portail collectivités</div>'
-      + '<video src="assets/tuto_communes.mp4" poster="assets/tuto_communes_poster.jpg" autoplay muted playsinline controls preload="auto"></video>'
+      + '<button type="button" class="revoir">▶ Revoir le tuto</button>'
       + '<p><b>Ouvrez le portail sur ordinateur ou tablette.</b> Vous y dessinez vos espaces verts sur la carte et obtenez le prix de chaque parcelle : sur téléphone, l’écran est trop petit pour un chiffrage fiable.</p>'
       + '<div class="adr">novogardenhub.com</div>'
       + '<button type="button" class="go">M’envoyer le lien</button>'
       + '<button type="button" class="ferme">Fermer</button></div>';
     document.body.appendChild(ov);
-    var fermer = function () { var vd = ov.querySelector('video'); if (vd) vd.pause(); ov.remove(); };
+    var fermer = function () { ov.remove(); };
     ov.querySelector('.x').addEventListener('click', fermer);
+    ov.querySelector('.revoir').addEventListener('click', function () { ov.remove(); tutoPortail(); });
     ov.querySelector('.ferme').addEventListener('click', fermer);
     ov.addEventListener('click', function (e) { if (e.target === ov) fermer(); });
     ov.querySelector('.go').addEventListener('click', function () {
