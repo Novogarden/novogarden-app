@@ -1,4 +1,4 @@
-const CACHE = 'ng-v69';
+const CACHE = 'ng-v70';
 /* Images et logo gardés en mémoire sur le téléphone : si le réseau flanche,
    l'appli les affiche quand même (avant : rien n'était mis en cache). */
 const ESSENTIELS = ['assets/solo.png', 'assets/essentiel.png', 'assets/serenite.png', 'assets/robot_flotte.jpg', 'icons/icon-192x192.png'];
@@ -24,7 +24,10 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  e.respondWith(fetch(req).then(r => {
+  /* Pages et scripts de l'appli : on revalide toujours aupres du serveur
+     (sinon le navigateur garde 10 min l'ancienne version apres une mise a jour). */
+  const frais = url.origin === location.origin ? fetch(req, { cache: 'no-cache' }) : fetch(req);
+  e.respondWith(frais.then(r => {
     if (r.status === 200 && url.origin === location.origin) { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); }
     return r;
   }).catch(() => caches.match(req)));
