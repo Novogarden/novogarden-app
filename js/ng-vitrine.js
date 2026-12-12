@@ -110,28 +110,42 @@
       + '<div><div class="lab">Tonte robotisée</div>'
       + '<div class="sub2"><b>Professionnels &amp; collectivités</b> · stades, zones d’activité, espaces verts</div>'
       + '<span class="ng-pill ng-pc">Portail collectivités →</span>'
-      + '<span class="ng-pill ng-tel">Demander un devis →</span></div>';
-    /* Le portail collectivites est fait pour un grand ecran : sur telephone,
-       la case ouvre directement la demande de devis. */
+      + '<span class="ng-pill ng-tel">▶ Voir le tuto</span></div>';
+    /* Le portail collectivites calcule les tarifs sur la carte des parcelles :
+       il faut un grand ecran. Sur telephone, la case montre le tuto video et
+       invite a ouvrir le portail sur ordinateur ou tablette. */
     b.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (global.matchMedia && global.matchMedia('(max-width: 767px)').matches) {
-        var c = document.querySelector('.ngv-grid [data-ngv="contact"]');
-        if (c) {
-          c.click();
-          /* Formulaire pre-rempli : tonte, demande professionnelle. */
-          setTimeout(function () {
-            var s = document.getElementById('ngv-svc');
-            if (s) { for (var i = 0; i < s.options.length; i++) { if (/tonte/i.test(s.options[i].text)) { s.selectedIndex = i; break; } } }
-            var m = document.getElementById('ngv-msg');
-            if (m && !m.value) m.value = 'Demande professionnelle / collectivité : ';
-          }, 80);
-          return;
-        }
-      }
+      if (global.matchMedia && global.matchMedia('(max-width: 767px)').matches) { tutoPortail(); return; }
       global.open(PORTAIL, '_blank', 'noopener');
     }, true);
     return b;
+  }
+
+  function tutoPortail() {
+    if (document.querySelector('.ng-tuto')) return;
+    var ov = document.createElement('div');
+    ov.className = 'ng-tuto';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-label', 'Portail collectivités');
+    ov.innerHTML = '<div class="box">'
+      + '<button type="button" class="x" aria-label="Fermer">×</button>'
+      + '<div class="t">Portail collectivités</div>'
+      + '<video src="assets/tuto_communes.mp4" poster="assets/tuto_communes_poster.jpg" autoplay muted playsinline controls preload="auto"></video>'
+      + '<p><b>Ouvrez le portail sur ordinateur ou tablette.</b> Vous y dessinez vos espaces verts sur la carte et obtenez le prix de chaque parcelle : sur téléphone, l’écran est trop petit pour un chiffrage fiable.</p>'
+      + '<div class="adr">novogardenhub.com</div>'
+      + '<button type="button" class="go">M’envoyer le lien</button>'
+      + '<button type="button" class="ferme">Fermer</button></div>';
+    document.body.appendChild(ov);
+    var fermer = function () { var vd = ov.querySelector('video'); if (vd) vd.pause(); ov.remove(); };
+    ov.querySelector('.x').addEventListener('click', fermer);
+    ov.querySelector('.ferme').addEventListener('click', fermer);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fermer(); });
+    ov.querySelector('.go').addEventListener('click', function () {
+      var titre = 'Novogarden — Portail collectivités';
+      if (navigator.share) { navigator.share({ title: titre, text: 'À ouvrir sur ordinateur ou tablette :', url: PORTAIL }).catch(function () {}); }
+      else { global.location.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent('À ouvrir sur ordinateur ou tablette : ' + PORTAIL); }
+    });
   }
 
   function partenairesIci() {

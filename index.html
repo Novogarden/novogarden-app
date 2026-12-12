@@ -459,6 +459,18 @@ a.ngv-tile{text-decoration:none}
   #volets .ngv-grid[data-n]>.ngv-tile[data-ngv="tonte"],#volets .ngv-grid>.ngv-tile[data-ngv="tonte"]{grid-row:span 1!important;grid-column:span 2!important}
   #volets .ngv-grid>.ngv-tile[data-ngv="tonte"] .lab,.ng-pro .lab{font-size:24px!important}
 }
+/* Tuto portail sur telephone */
+.ng-tuto{position:fixed;inset:0;z-index:10001;background:rgba(10,18,6,.78);display:flex;align-items:center;justify-content:center;padding:14px;font-family:Montserrat,sans-serif;animation:ngfond .25s ease}
+@keyframes ngfond{from{opacity:0}to{opacity:1}}
+.ng-tuto .box{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;background:#fff;border-radius:18px;padding:16px;text-align:center;animation:ngmonte .35s ease both}
+.ng-tuto .t{font-size:16px;font-weight:800;color:#3d5c18;margin:2px 30px 10px}
+.ng-tuto .x{position:absolute;top:8px;right:10px;border:none;background:#f0efe9;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;color:#333;cursor:pointer}
+.ng-tuto video{width:100%;max-height:52vh;border-radius:12px;background:#1f3d1a;display:block;object-fit:contain}
+.ng-tuto p{font-size:13.5px;line-height:1.45;color:#333;font-weight:500;margin:12px 0 8px;text-align:left}
+.ng-tuto p b{color:#14140F}
+.ng-tuto .adr{display:inline-block;background:#eef7de;color:#3d5c18;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.ng-tuto .go{display:block;width:100%;border:none;border-radius:14px;padding:14px;background:#7DB532;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.ng-tuto .ferme{display:block;width:100%;margin-top:8px;border:1.5px solid #dddbd5;border-radius:14px;padding:12px;background:#fff;color:#14140F;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 /* Selecteur de taille */
 .ng-aa{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
 .ng-aa button{border:none;background:transparent;color:#fff;font:inherit;font-weight:800;border-radius:999px;min-width:38px;height:32px;font-size:14px;cursor:pointer}
