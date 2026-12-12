@@ -109,9 +109,26 @@
       + '<svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>'
       + '<div><div class="lab">Tonte robotisée</div>'
       + '<div class="sub2"><b>Professionnels &amp; collectivités</b> · stades, zones d’activité, espaces verts</div>'
-      + '<span class="ng-pill">Portail collectivités →</span></div>';
+      + '<span class="ng-pill ng-pc">Portail collectivités →</span>'
+      + '<span class="ng-pill ng-tel">Demander un devis →</span></div>';
+    /* Le portail collectivites est fait pour un grand ecran : sur telephone,
+       la case ouvre directement la demande de devis. */
     b.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (global.matchMedia && global.matchMedia('(max-width: 767px)').matches) {
+        var c = document.querySelector('.ngv-grid [data-ngv="contact"]');
+        if (c) {
+          c.click();
+          /* Formulaire pre-rempli : tonte, demande professionnelle. */
+          setTimeout(function () {
+            var s = document.getElementById('ngv-svc');
+            if (s) { for (var i = 0; i < s.options.length; i++) { if (/tonte/i.test(s.options[i].text)) { s.selectedIndex = i; break; } } }
+            var m = document.getElementById('ngv-msg');
+            if (m && !m.value) m.value = 'Demande professionnelle / collectivité : ';
+          }, 80);
+          return;
+        }
+      }
       global.open(PORTAIL, '_blank', 'noopener');
     }, true);
     return b;
